@@ -86,9 +86,7 @@ server/            Express + SQLite + Stripe credit server
 
 GDPRedact is free and open source. If you find it useful, you can buy me a coffee:
 
-- ☕ [Buy Me a Coffee](https://www.buymeacoffee.com/YOUR_NAME)
-- 💜 [GitHub Sponsors](https://github.com/sponsors/dondendo89)
-- ❤️ [Ko-fi](https://ko-fi.com/YOUR_NAME)
+- ❤️ [Ko-fi](https://ko-fi.com/domenicobuttafarro)
 
 Donations are voluntary and do not grant credits or extra features.
 
