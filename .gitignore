@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+server/node_modules/
+
+# build output
+dist/
+
+# local configuration and secrets
+server/.env
+server/.env.*
+!.env.example
+
+# local credit server database
+server/credits.db
+server/credits.db-*
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db

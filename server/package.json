@@ -1,0 +1,22 @@
+{
+  "name": "gdpredact-server",
+  "version": "1.0.0",
+  "description": "Credit server for GDPRedact (Express + SQLite + Stripe)",
+  "license": "MIT",
+  "author": "dondendo89",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dondendo89/GDPRedact.git",
+    "directory": "server"
+  },
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.0.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "stripe": "^16.0.0"
+  }
+}

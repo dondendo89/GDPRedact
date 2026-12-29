@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'">
+<title>GDPRedact</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside>
+  <section class="card credits">
+    <h3>Credits</h3>
+    <div class="bal"><b id="balance">…</b> tokens <button id="refreshBtn" title="Refresh">↻</button></div>
+    <small>1 document = 1 token</small>
+    <div class="buy">
+      <input id="packs" type="number" min="1" max="100" value="1"> packs
+      <div id="price">100 tokens = €1</div>
+      <button id="buyBtn" class="primary">Buy credits</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Documents</h3>
+    <button id="openBtn" class="primary">+ Load PDFs</button>
+    <ul id="list"></ul>
+  </section>
+
+  <section class="card">
+    <h3>What to redact</h3>
+    <label><input class="t" type="checkbox" value="email" checked> Email</label>
+    <label><input class="t" type="checkbox" value="iban" checked> IBAN</label>
+    <label><input class="t" type="checkbox" value="cf" checked> Tax code (Codice Fiscale)</label>
+    <label><input class="t" type="checkbox" value="piva" checked> VAT number (Partita IVA)</label>
+    <label><input class="t" type="checkbox" value="card" checked> Credit card</label>
+    <label><input class="t" type="checkbox" value="phone" checked> Phone</label>
+    <label><input class="t" type="checkbox" value="date"> Dates</label>
+    <label><input class="t" type="checkbox" value="plate"> License plates</label>
+    <div class="aiBox">
+      <b>🤖 AI (Hugging Face model, local)</b>
+      <label><input class="ai" type="checkbox" value="PER" checked> Person names</label>
+      <label><input class="ai" type="checkbox" value="LOC" checked> Locations / addresses</label>
+      <label><input class="ai" type="checkbox" value="ORG"> Organizations</label>
+    </div>
+    <textarea id="terms" placeholder="Custom words/names (one per line)"></textarea>
+    <button id="detectBtn">Detect in document</button>
+  </section>
+
+  <section class="card">
+    <button id="exportOne" class="primary">Export current document</button>
+    <button id="exportAll">Export all</button>
+  </section>
+  <div id="msg"></div>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <button id="prev">◀</button><span id="pageInfo">—</span><button id="next">▶</button>
+    <span class="sep"></span>
+    <button id="toolSelect" class="active">Select/exclude</button>
+    <button id="toolDraw">Draw box</button>
+    <small>Red = will be redacted · click a box to exclude it</small>
+  </div>
+  <div class="stage"><canvas id="view"></canvas></div>
+</main>
+
+<script src="../node_modules/pdfjs-dist/build/pdf.js"></script>
+<script src="detectors.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

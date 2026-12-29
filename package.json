@@ -1,0 +1,54 @@
+{
+  "name": "gdpredact",
+  "version": "1.0.0",
+  "description": "Redact sensitive data in PDFs locally and share the redacted files",
+  "license": "MIT",
+  "author": "dondendo89",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dondendo89/GDPRedact.git"
+  },
+  "homepage": "https://github.com/dondendo89/GDPRedact#readme",
+  "bugs": {
+    "url": "https://github.com/dondendo89/GDPRedact/issues"
+  },
+  "keywords": [
+    "gdpr",
+    "privacy",
+    "pdf",
+    "redaction",
+    "electron",
+    "ner",
+    "transformers",
+    "nodejs"
+  ],
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "3.11.174",
+    "@huggingface/transformers": "^3.0.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "io.github.dondendo89.gdpredact",
+    "productName": "GDPRedact",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "node_modules/**"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**/*",
+      "node_modules/sharp/**/*",
+      "node_modules/@img/**/*"
+    ]
+  }
+}
